@@ -1,0 +1,354 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to exact Deep Midnight Blue (#071221) from design specs */
+  /* Neon + Dark Theme - Deep Midnight Blue with Electric Neon Accents */
+  --background: #071221;
+  --background-gradient-start: #071221;
+  --background-gradient-end: #0a1f44;
+  --foreground: #eaf4ff;
+  --card: rgba(13, 26, 43, 0.6);
+  --card-foreground: #eaf4ff;
+  --popover: rgba(13, 26, 43, 0.8);
+  --popover-foreground: #eaf4ff;
+  /* Updated neon colors to exact spec: Cyan #28F7FF, Violet #C77CFF, Mint #3CFFB5 */
+  --primary: #28f7ff;
+  --primary-foreground: #071221;
+  --secondary: #c77cff;
+  --secondary-foreground: #ffffff;
+  --muted: rgba(234, 244, 255, 0.1);
+  --muted-foreground: #53657a;
+  --accent: #3cffb5;
+  --accent-foreground: #071221;
+  --destructive: #ff4757;
+  --destructive-foreground: #ffffff;
+  --border: rgba(40, 247, 255, 0.2);
+  --input: rgba(234, 244, 255, 0.1);
+  --ring: #28f7ff;
+  --success: #3cffb5;
+  --warning: #ffd93d;
+  --radius: 1rem;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: rgba(13, 26, 43, 0.9);
+  --sidebar-foreground: #eaf4ff;
+  --sidebar-primary: #28f7ff;
+  --sidebar-primary-foreground: #071221;
+  --sidebar-accent: rgba(40, 247, 255, 0.1);
+  --sidebar-accent-foreground: #eaf4ff;
+  --sidebar-border: rgba(40, 247, 255, 0.2);
+  --sidebar-ring: #28f7ff;
+}
+
+.dark {
+  /* Darker variant using shadow/depth color #020A14 */
+  --background: #020a14;
+  --background-gradient-start: #020a14;
+  --background-gradient-end: #071221;
+  --foreground: #eaf4ff;
+  --card: rgba(7, 18, 33, 0.7);
+  --card-foreground: #eaf4ff;
+  --popover: rgba(7, 18, 33, 0.9);
+  --popover-foreground: #eaf4ff;
+  --primary: #28f7ff;
+  --primary-foreground: #020a14;
+  --secondary: #c77cff;
+  --secondary-foreground: #ffffff;
+  --muted: rgba(234, 244, 255, 0.08);
+  --muted-foreground: #53657a;
+  --accent: #3cffb5;
+  --accent-foreground: #020a14;
+  --destructive: #ff4757;
+  --destructive-foreground: #ffffff;
+  --border: rgba(40, 247, 255, 0.15);
+  --input: rgba(234, 244, 255, 0.08);
+  --ring: #28f7ff;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: rgba(2, 10, 20, 0.95);
+  --sidebar-foreground: #eaf4ff;
+  --sidebar-primary: #28f7ff;
+  --sidebar-primary-foreground: #020a14;
+  --sidebar-accent: rgba(40, 247, 255, 0.1);
+  --sidebar-accent-foreground: #eaf4ff;
+  --sidebar-border: rgba(40, 247, 255, 0.15);
+  --sidebar-ring: #28f7ff;
+}
+
+@theme inline {
+  /* Using Inter for body text per design specs */
+  --font-sans: "Inter", "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  /* Updated to Space Grotesk for headings and Manrope for subheadings per design specs */
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-display-alt: "Manrope", "Inter", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklch, var(--ring), transparent 50%);
+    /* Ensure box-sizing for all elements to prevent overflow */
+    box-sizing: border-box;
+  }
+
+  /* Enhanced mobile overflow prevention */
+  html,
+  body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: var(--foreground);
+    /* Updated to Deep Midnight Blue to Dark Royal Blue gradient per design specs */
+    background: linear-gradient(135deg, var(--background-gradient-start) 0%, var(--background-gradient-end) 100%);
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  /* Updated grid pattern overlay to use exact cyan color from specs */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: linear-gradient(rgba(40, 247, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(40, 247, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Make all images and media responsive with max-width */
+  img,
+  iframe,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Updated headings to use Space Grotesk font */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  /* Responsive typography with mobile-first sizes */
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    /* Updated neon glow to use exact cyan color #28F7FF */
+    text-shadow: 0 0 20px rgba(40, 247, 255, 0.3);
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-shadow: 0 0 15px rgba(40, 247, 255, 0.2);
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 3vw, 1.875rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Updated neon glow animations with exact rgba values from design specs */
+@keyframes neonPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(40, 247, 255, 0.3), 0 0 20px rgba(40, 247, 255, 0.2), 0 0 30px rgba(40, 247, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(40, 247, 255, 0.55), 0 0 30px rgba(40, 247, 255, 0.4), 0 0 45px rgba(40, 247, 255, 0.25);
+  }
+}
+
+@keyframes neonGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(40, 247, 255, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 15px rgba(40, 247, 255, 0.6));
+  }
+}
+
+@keyframes neonPulsePurple {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(199, 124, 255, 0.3), 0 0 20px rgba(199, 124, 255, 0.2), 0 0 30px rgba(199, 124, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(199, 124, 255, 0.45), 0 0 30px rgba(199, 124, 255, 0.35), 0 0 45px
+      rgba(199, 124, 255, 0.2);
+  }
+}
+
+@keyframes neonPulseGreen {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(60, 255, 181, 0.3), 0 0 20px rgba(60, 255, 181, 0.2), 0 0 30px rgba(60, 255, 181, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(60, 255, 181, 0.5), 0 0 30px rgba(60, 255, 181, 0.35), 0 0 45px rgba(60, 255, 181, 0.2);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s ease-out;
+}
+
+.animate-neon-pulse {
+  animation: neonPulse 2s ease-in-out infinite;
+}
+
+.animate-neon-glow {
+  animation: neonGlow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-neon-pulse-purple {
+  animation: neonPulsePurple 2s ease-in-out infinite;
+}
+
+.animate-neon-pulse-green {
+  animation: neonPulseGreen 2s ease-in-out infinite;
+}
+
+/* Updated neon border utilities with exact colors from design specs */
+.neon-border {
+  border: 1px solid rgba(40, 247, 255, 0.3);
+  box-shadow: 0 0 10px rgba(40, 247, 255, 0.2), inset 0 0 10px rgba(40, 247, 255, 0.1);
+}
+
+.neon-border-green {
+  border: 1px solid rgba(60, 255, 181, 0.3);
+  box-shadow: 0 0 10px rgba(60, 255, 181, 0.2), inset 0 0 10px rgba(60, 255, 181, 0.1);
+}
+
+.neon-border-purple {
+  border: 1px solid rgba(199, 124, 255, 0.3);
+  box-shadow: 0 0 10px rgba(199, 124, 255, 0.2), inset 0 0 10px rgba(199, 124, 255, 0.1);
+}
+
+/* Added frosted glass effect utility per design specs */
+.glass-panel {
+  background: rgba(10, 31, 68, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(40, 247, 255, 0.2);
+}
