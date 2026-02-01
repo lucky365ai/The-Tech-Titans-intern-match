@@ -38,7 +38,24 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_key
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_key
 \`\`\`
 
-### 3. Traditional Node.js Server
+### 3. Netlify Deployment
+
+#### Setup
+1. Push your code to GitHub
+2. Log in to Netlify and click "Add new site" -> "Import an existing project"
+3. Connect specific GitHub repository
+4. Netlify will detect Next.js automatically. ensuring the following settings:
+   - **Build command:** `npm run build`
+   - **Publish directory:** `.next`
+5. **Essential:** Add Environment Variables in "Site configuration" > "Environment variables":
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+
+#### Note on Next.js Runtime
+Netlify automatically installs the `@netlify/plugin-nextjs` to support SSR and API routes.
+
+### 4. Traditional Node.js Server
 
 #### Build
 \`\`\`bash
